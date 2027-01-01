@@ -16,7 +16,10 @@ class BreadcrumbsInjector
      */
     public function handle(Request $request, Closure $next): Response
     {
-        foreach (Arr::wrap(config('wireui.breadcrumbs.paths')) as $path) {
+        /** @var array<int, string> $paths */
+        $paths = Arr::wrap(config('wireui.breadcrumbs.paths'));
+
+        foreach ($paths as $path) {
             require realpath($path) ?: base_path($path);
         }
 
