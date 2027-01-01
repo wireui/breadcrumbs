@@ -81,7 +81,7 @@ class ServiceProvider extends Support\ServiceProvider
                     return;
                 }
 
-                $component->dispatch(Tallstack::EVENT, $trail->toArray());
+                $component->dispatch(Tallstack::EVENT, ...$trail->toArray());
             }
         });
     }

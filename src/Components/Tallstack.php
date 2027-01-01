@@ -21,7 +21,10 @@ class Tallstack extends Component
     public function __construct(Request $request)
     {
         if (session()->exists(self::EVENT)) {
-            $this->breadcrumbs = Arr::wrap(session()->get(self::EVENT));
+            /** @var array<int, array{label: string, url: string|null}> $breadcrumbs */
+            $breadcrumbs = Arr::wrap(session()->get(self::EVENT));
+
+            $this->breadcrumbs = $breadcrumbs;
         }
 
         if (!$this->breadcrumbs) {

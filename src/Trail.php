@@ -9,7 +9,7 @@ class Trail
 
     public static function make(): self
     {
-        return new self();
+        return new self;
     }
 
     public function push(string $label, ?string $url = null): self

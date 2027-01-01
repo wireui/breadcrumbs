@@ -14,10 +14,11 @@ it('should push the breadcrumbs to session in the initial request', function () 
 it('should push to the events queue on subsequents request', function () {
     Livewire::test(ComponentWithBreadcrumbs::class)
         ->call('$refresh')
-        ->assertDispatched(Tallstack::EVENT, [
+        ->assertDispatched(
+            Tallstack::EVENT,
             ['label' => 'Home',  'url' => '/'],
             ['label' => 'About', 'url' => '/about'],
-        ]);
+        );
 });
 
 it('should not push the breadcrumbs to session in the initial request', function () {
