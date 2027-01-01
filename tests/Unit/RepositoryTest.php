@@ -1,35 +1,35 @@
 <?php
 
-use WireUi\Breadcrumbs\Contracts\Repository as RepositoryContract;
 use WireUi\Breadcrumbs\{Breadcrumbs, Repository};
+use WireUi\Breadcrumbs\Contracts\Repository as RepositoryContract;
 
 it('should set a breadcrumbs key/value', function () {
-    $repository = new Repository();
+    $repository = new Repository;
 
-    $repository->set('users', new Breadcrumbs());
+    $repository->set('users', new Breadcrumbs);
 
     expect($repository->get('users'))->toBeInstanceOf(Breadcrumbs::class);
 });
 
 it('should return null when key is not found', function () {
-    $repository = new Repository();
+    $repository = new Repository;
 
     expect($repository->get('users'))->toBeNull();
 });
 
 it('should return breadcrumbs by key', function () {
-    $repository = new Repository();
+    $repository = new Repository;
 
-    $repository->set('users', new Breadcrumbs());
+    $repository->set('users', new Breadcrumbs);
 
     expect($repository->all())->toHaveCount(1);
 });
 
 it('should return all breadcrumbs', function () {
-    $repository = new Repository();
+    $repository = new Repository;
 
-    $repository->set('users', new Breadcrumbs());
-    $repository->set('customers', new Breadcrumbs());
+    $repository->set('users', new Breadcrumbs);
+    $repository->set('customers', new Breadcrumbs);
 
     expect($repository->all())->toHaveCount(2)
         ->and($repository->get('users'))->toBeInstanceOf(Breadcrumbs::class)
@@ -41,7 +41,7 @@ it('should return all breadcrumbs', function () {
 it('should bind the Repository contract with the Repository class', function () {
     $repository = app(RepositoryContract::class);
 
-    $repository->set('users', new Breadcrumbs());
+    $repository->set('users', new Breadcrumbs);
 
     $newInstance = app(RepositoryContract::class);
 

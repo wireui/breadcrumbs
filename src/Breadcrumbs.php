@@ -15,9 +15,9 @@ final class Breadcrumbs implements Contracts\Breadcrumbs
 
     public static function for(string $route): self
     {
-        $instance = new self();
+        $instance = new self;
 
-        $instance->trail = new Trail();
+        $instance->trail = new Trail;
 
         app(Contracts\Repository::class)->set($route, $instance);
 
@@ -60,7 +60,7 @@ final class Breadcrumbs implements Contracts\Breadcrumbs
         $trail = ImplicitlyBoundMethod::call(app(), $this->callback, $routeParameters);
 
         if (!$trail instanceof Trail) {
-            throw new InvalidTrailInstance();
+            throw new InvalidTrailInstance;
         }
 
         foreach ($trail->toPaths() as $path) {

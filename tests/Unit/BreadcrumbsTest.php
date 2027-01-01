@@ -1,9 +1,9 @@
 <?php
 
 use Illuminate\Http\Request;
+use WireUi\Breadcrumbs\{Breadcrumbs, Trail};
 use WireUi\Breadcrumbs\Contracts\Repository;
 use WireUi\Breadcrumbs\Exceptions\InvalidTrailInstance;
-use WireUi\Breadcrumbs\{Breadcrumbs, Trail};
 
 it('should get the breadcrumbs trail', function () {
     $breadcrumbs = Breadcrumbs::for('users')
